@@ -41,6 +41,9 @@ void loop() {
     if (mission.phase() != lastPhase) {
         lastPhase = mission.phase();
         Serial.printf("%lu ms  %s\n", (unsigned long)now, phaseName(lastPhase));
+        if (lastPhase == Phase::Grasping)
+            Serial.printf("cube at %.0f mm, elbow to %.0f deg\n", 1000 * cubeDistance(mission.cubeY()),
+                          elbowFor(mission.cubeY()));
     }
     if (v.fresh && v.seen && mission.phase() == Phase::Tracking)
         Serial.printf("x=%d y=%d steering=%.1f\n", v.x, v.y, c.steering);

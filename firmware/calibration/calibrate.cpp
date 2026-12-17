@@ -48,7 +48,8 @@ void loop() {
     }
     if (showCamera) {
         const Vision v = hw::readCamera();
-        if (v.fresh && v.seen) Serial.printf("x=%d y=%d\n", v.x, v.y);
+        if (v.fresh && v.seen) Serial.printf("x=%d y=%d distance=%.0f mm elbow=%.0f\n", v.x, v.y,
+                                             1000 * cubeDistance(v.y), elbowFor(v.y));
         else if (v.fresh) Serial.println("no cube");
         delay(100);
     }

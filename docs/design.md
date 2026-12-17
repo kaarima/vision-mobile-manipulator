@@ -13,6 +13,8 @@ Nothing in the loop waits. The arm sequence is a small state machine that gives 
 
 **PD.** `error = cube x − 158`, in pixels. The result is in degrees, added to the steering centre. The derivative is the change since the last camera frame, not divided by time, as in the original. So `KD` depends on the camera's frame rate, and the controller only runs when a new frame arrives.
 
+**Distance to elbow angle.** The shoulder is fixed, so only the elbow reaches for the cube. The camera's height and tilt turn the cube's `y` into a distance. The hand moves on a circle, `reach = L · cos(angle)`, so `angle = acos(reach / L)`: inverse kinematics for one joint. It is computed relative to one calibrated point (`GRASP_Y` ↔ `ELBOW_DOWN`), and the correction is limited to 15°, because one joint cannot also choose the height.
+
 **S-curve.** `θ(t) = θ₀ + (θ₁ − θ₀)(1 − cos(πt/T))/2`. The speed is zero at both ends. Going from 170° to 20° in 1.5 s, the peak speed is (π/2) · 150/1.5 = 157°/s, halfway.
 
 ## What changed from the report
@@ -20,6 +22,7 @@ Nothing in the loop waits. The arm sequence is a small state machine that gives 
 | Report | Here | Why |
 |---|---|---|
 | Scans 2 s left, 2 s right | The first swing lasts 1 s | Otherwise the robot only ever looks at the left side of its starting direction. The closed-loop test showed it: a cube 60° to the right was never found |
+| Text describes a fixed grasp, elbow at 20° | The elbow angle is computed from the distance, 20° is the reference | How the team aligned and grasped on the robot |
 | One frame without the cube = lost | Three frames | One missed frame is often a reflection |
 | Nothing about a camera failure | Motors stop after 250 ms without a frame | The robot must not drive blind |
 | Text says the PCA9685 drives the steering | Direct PWM on pin 15 | The report's diagrams both show pin 15 |

@@ -18,6 +18,11 @@ constexpr int PIN_RIGHT_LPWM = 5;    // [TUNE] BTS7960 #2, reverse
 
 // ---------------------------------------------------------------- Camera
 constexpr int     IMAGE_CENTRE_X = 158;   // [REPORT] 316 px wide image
+constexpr float   IMAGE_CENTRE_Y = 104;   // 208 px high image
+constexpr float   FOCAL_PX       = 274;   // from the Pixy2's 60 degree view
+constexpr float   CAMERA_HEIGHT  = 0.25f; // [TUNE] metres above the floor
+constexpr float   CAMERA_TILT    = 25.0f; // [TUNE] degrees below horizontal
+constexpr float   CUBE_SIZE      = 0.04f; // [TUNE] metres
 constexpr uint8_t RED_SIGNATURE  = 1;     // [TUNE] signature slot taught in PixyMon
 constexpr int     GRASP_Y        = 160;   // [REPORT] cube this low in the image = close enough
 constexpr int     LOST_FRAMES    = 3;     // [TUNE] missed frames before we say "lost" (1 = original)
@@ -46,9 +51,12 @@ constexpr int      CENTRE_TOLERANCE = 15;    // [TUNE] pixels
 // ---------------------------------------------------------------- Arm (degrees)
 constexpr uint8_t CH_BASE = 0, CH_ELBOW = 1, CH_GRIPPER = 2;  // [TUNE] PCA9685 channels
 constexpr float ELBOW_UP   = 170.0f;      // [REPORT]
-constexpr float ELBOW_DOWN = 20.0f;       // [REPORT]
+constexpr float ELBOW_DOWN = 20.0f;       // [REPORT] for a cube exactly at GRASP_Y
+constexpr float ELBOW_LEVEL  = 60.0f;     // [TUNE] servo angle when the forearm is horizontal
+constexpr float ELBOW_ADJUST = 15.0f;     // [TUNE] biggest correction from the distance (0 = always ELBOW_DOWN)
+constexpr float FOREARM      = 0.12f;     // [TUNE] metres, elbow axis to between the fingers
 constexpr uint32_t ELBOW_MOVE_MS = 1500;  // [REPORT] duration of the S-curve
-constexpr float BASE_HOLD      = 90.0f;   // [TUNE] the report's sequence never moves this joint
+constexpr float BASE_HOLD      = 90.0f;   // [TUNE] this joint never moves
 constexpr float GRIPPER_OPEN   = 90.0f;   // [TUNE]
 constexpr float GRIPPER_CLOSED = 30.0f;   // [TUNE] just tight enough: an MG90S that stalls overheats
 constexpr uint32_t GRIPPER_MS  = 500;     // [TUNE] time for the fingers to move

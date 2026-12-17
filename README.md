@@ -31,8 +31,8 @@ stateDiagram-v2
 
 - **Scanning:** turns left and right until the camera sees red.
 - **Tracking:** a PD controller steers to keep the cube in the middle of the image. `correction = 0.35 · error + 0.25 · change in error`
-- **Stabilising:** stops, then turns on the spot if the cube is not centred.
-- **Grasping:** lowers the elbow from 170° to 20°, closes the gripper, lifts. The elbow follows a cosine S-curve, so it starts and stops smoothly.
+- **Stabilising:** stops, turns on the spot until the cube is centred, and measures its distance from its height in the image.
+- **Grasping:** computes the elbow angle that reaches that distance (about 20°), lowers the elbow from 170°, closes the gripper, lifts. The elbow follows a cosine S-curve, so it starts and stops smoothly.
 
 ## What is in this repo
 
@@ -83,6 +83,6 @@ Install and run: see [`simulation/README.md`](simulation/README.md).
 ## Limits
 
 - Detection is by colour only. Any red object can fool the robot.
-- The robot has no distance sensor: it guesses that the cube is close from its height in the image.
-- The grasp is a fixed movement, so the cube must be where the arm expects it.
+- The robot has no distance sensor: it estimates the distance from the cube's height in the image, assuming a flat floor and a known camera position.
+- Only the elbow moves during the grasp. It can correct the distance by a few centimetres, not the height or the side. The car does the rest by aligning itself.
 - In the simulation, a plugin holds the cube once the fingers are closed around it, because Gazebo Classic cannot hold small objects by friction.

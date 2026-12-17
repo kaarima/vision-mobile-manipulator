@@ -11,6 +11,7 @@
 #include "config.h"
 #include "grasp.h"
 #include "pd.h"
+#include "reach.h"
 
 enum class Phase { Init, Scanning, Tracking, Stabilising, Grasping, Halt };
 
@@ -30,6 +31,7 @@ class Mission {
 public:
     Command update(uint32_t now, const Vision& v);
     Phase phase() const { return phase_; }
+    float cubeY() const { return cubeY_; }
 
 private:
     Phase phase_ = Phase::Init;
@@ -37,6 +39,7 @@ private:
     uint32_t lastFrame_ = 0;    // when the camera last answered
     int missed_ = 0;            // frames in a row without the cube
     int error_ = 0;             // pixels, positive = cube on the right
+    float cubeY_ = cfg::GRASP_Y;  // smoothed while stabilising, gives the distance
     float steering_ = cfg::STEER_CENTRE;
     bool started_ = false;
     Pd pd_{cfg::KP, cfg::KD};

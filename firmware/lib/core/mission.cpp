@@ -30,7 +30,7 @@ void Mission::enter(Phase p, uint32_t now) {
     missed_ = 0;
     if (p == Phase::Tracking) pd_.reset();
     if (p != Phase::Tracking) steering_ = cfg::STEER_CENTRE;
-    if (p == Phase::Grasping) grasp_.start(now);
+    if (p == Phase::Grasping) grasp_.start(now, elbowFor(cubeY_));
 }
 
 // One missed frame is often only a reflection, so we wait for LOST_FRAMES.
@@ -47,7 +47,10 @@ Command Mission::update(uint32_t now, const Vision& v) {
     }
     if (v.fresh) lastFrame_ = now;
     const bool newCube = v.fresh && v.seen;
-    if (newCube) error_ = v.x - cfg::IMAGE_CENTRE_X;
+    if (newCube) {
+        error_ = v.x - cfg::IMAGE_CENTRE_X;
+        cubeY_ = phase_ == Phase::Stabilising ? 0.8f * cubeY_ + 0.2f * v.y : v.y;
+    }
 
     // ------------------------------------------------ 1. choose the phase
     switch (phase_) {

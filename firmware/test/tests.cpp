@@ -101,10 +101,25 @@ static void testStabilising() {
     CHECK(lost.m.phase() == Phase::Scanning);
 }
 
+static void testReach() {
+    CHECK(near(elbowFor(cfg::GRASP_Y), cfg::ELBOW_DOWN, 0.01f));   // the calibrated point
+    CHECK(cubeDistance(150) > cubeDistance(170));                  // lower in the image = closer
+    for (float y : {158.f, 160.f, 162.f, 164.f}) {                 // the hand ends where the cube is
+        const float rad = float(M_PI) / 180;
+        const float reach = cfg::FOREARM * cosf((cfg::ELBOW_LEVEL - elbowFor(y)) * rad);
+        const float reference = cfg::FOREARM * cosf((cfg::ELBOW_LEVEL - cfg::ELBOW_DOWN) * rad);
+        CHECK(near(reach - reference, cubeDistance(y) - cubeDistance(cfg::GRASP_Y), 1e-4f));
+    }
+    CHECK(near(elbowFor(207), cfg::ELBOW_DOWN - cfg::ELBOW_ADJUST));  // correction is limited
+    CHECK(near(elbowFor(110), cfg::ELBOW_DOWN + cfg::ELBOW_ADJUST));
+}
+
 static void testGrasp() {
     Runner r;
     r.toStabilising();
-    r.run(cfg::STABILISE_MS + 20, cubeAt(158, 170));
+    r.run(cfg::STABILISE_MS + 20, cubeAt(158, 163));
+    const float target = elbowFor(163);
+    CHECK(target < cfg::ELBOW_DOWN);                  // closer cube: elbow lower
     float lowest = 180, elbowWhenClosing = -1;
     const uint32_t start = r.now;
     while (r.m.phase() == Phase::Grasping && r.now - start < 10000) {
@@ -115,8 +130,8 @@ static void testGrasp() {
         if (gripperBefore == cfg::GRIPPER_OPEN && r.c.arm.gripper == cfg::GRIPPER_CLOSED)
             elbowWhenClosing = r.c.arm.elbow;
     }
-    CHECK(near(lowest, cfg::ELBOW_DOWN));
-    CHECK(near(elbowWhenClosing, cfg::ELBOW_DOWN));   // closes only once it is down
+    CHECK(near(lowest, target, 0.1f));
+    CHECK(near(elbowWhenClosing, target, 0.1f));   // closes only once it is down
     CHECK(r.m.phase() == Phase::Halt);
     r.run(5000, cubeAt(158, 80));
     CHECK(r.m.phase() == Phase::Halt && r.c.left == 0);
@@ -192,7 +207,7 @@ int main() {
     const struct { const char* name; void (*run)(); } tests[] = {
         {"PD controller", testPd},         {"S-curve", testSCurve},
         {"scanning", testScanning},        {"tracking", testTracking},
-        {"stabilising", testStabilising},  {"grasp sequence", testGrasp},
+        {"stabilising", testStabilising},  {"distance to elbow angle", testReach}, {"grasp sequence", testGrasp},
         {"camera unplugged", testCameraUnplugged}, {"closed loop", testClosedLoop},
     };
     for (const auto& t : tests) {

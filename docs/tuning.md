@@ -19,6 +19,7 @@ pio run -e calibrate -t upload && pio device monitor
 | 6. Gripper | `g90`, `g80`... | `GRIPPER_OPEN`, `GRIPPER_CLOSED`. Holds the cube without buzzing |
 | 7. Base joint | `b90`... | `BASE_HOLD` |
 | 8. Camera | `p` | Teach the red cube in PixyMon first. Put the cube where the gripper closes: the `y` you read is `GRASP_Y` |
+| 9. Distance | `p` | Measure with a ruler: `CAMERA_HEIGHT`, `CAMERA_TILT`, `CUBE_SIZE`, `FOREARM`. Find `ELBOW_LEVEL` with `e`: forearm horizontal. Move the cube 2 cm: `distance` must change by about 20 mm. Not ready yet? `ELBOW_ADJUST = 0` always uses `ELBOW_DOWN` |
 
 Then flash the robot program and test on the floor:
 
