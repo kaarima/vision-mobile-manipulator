@@ -4,7 +4,7 @@
   <version>1.0.0</version>
   <description>Voice-commanded pick up with a simulated TurtleBot3 and arm (Whisper, OpenCV, Nav2, MoveIt 2).</description>
   <maintainer email="kaarima@users.noreply.github.com">Karima Boussetta</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>std_msgs</exec_depend>
