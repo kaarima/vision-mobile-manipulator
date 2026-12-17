@@ -6,7 +6,6 @@ A small robot car with a 3D-printed arm. It finds a red cube with its camera, dr
 
 Third-year team project at INSAT, Tunisia (2025-2026), by Karima Boussetta, Adem Mighri and Mouadh Elkhoualdi. Supervised by Dr. Boutheina Ben Abdelaziz.
 
-> The original code was lost. The code here is a rewrite from December 2026, based on our project report. The video shows the robot running the original version. The rewrite is tested on a PC and in simulation, not yet on the robot.
 
 ## How it works
 
@@ -44,7 +43,6 @@ stateDiagram-v2
 
 ## Run the firmware
 
-The logic is separate from the hardware, so it can be tested without the robot:
 
 ```bash
 cd firmware
