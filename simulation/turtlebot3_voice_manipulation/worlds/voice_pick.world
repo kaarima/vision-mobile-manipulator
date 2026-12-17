@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<!-- A walled room with three cubes on the floor and one obstacle. -->
+<sdf version="1.6">
+  <world name="voice_pick">
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros><namespace>/gazebo</namespace></ros>
+      <update_rate>5</update_rate>
+    </plugin>
+    <!-- See simulation/gazebo_grasp_fix: Gazebo cannot hold a small cube by friction -->
+    <plugin name="grasp_fix" filename="libgazebo_grasp_fix.so">
+      <robot>turtlebot3</robot>
+      <object_suffix>_cube</object_suffix>
+      <object_size>0.04</object_size>
+    </plugin>
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <model name="red_cube">
+      <pose>1.5 0.4 0.02 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.03</mass>
+          <inertia><ixx>8e-6</ixx><iyy>8e-6</iyy><izz>8e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <surface>
+            <friction><ode><mu>5</mu><mu2>5</mu2></ode></friction>
+            <contact><ode><kp>100000</kp><kd>10</kd><min_depth>0.001</min_depth><max_vel>0.05</max_vel></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0.8 0.05 0.05 1</ambient><diffuse>0.8 0.05 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="blue_cube">
+      <pose>1.6 -0.5 0.02 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.03</mass>
+          <inertia><ixx>8e-6</ixx><iyy>8e-6</iyy><izz>8e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <surface>
+            <friction><ode><mu>5</mu><mu2>5</mu2></ode></friction>
+            <contact><ode><kp>100000</kp><kd>10</kd><min_depth>0.001</min_depth><max_vel>0.05</max_vel></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0.05 0.1 0.8 1</ambient><diffuse>0.05 0.1 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="green_cube">
+      <pose>-1.2 0.8 0.02 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.03</mass>
+          <inertia><ixx>8e-6</ixx><iyy>8e-6</iyy><izz>8e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <surface>
+            <friction><ode><mu>5</mu><mu2>5</mu2></ode></friction>
+            <contact><ode><kp>100000</kp><kd>10</kd><min_depth>0.001</min_depth><max_vel>0.05</max_vel></ode></contact>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0.05 0.6 0.1 1</ambient><diffuse>0.05 0.6 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 2.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5 0.1 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>5 0.1 0.5</size></box></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -2.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>5 0.1 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>5 0.1 0.5</size></box></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>2.5 0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.1 5 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.1 5 0.5</size></box></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-2.5 0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.1 5 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.1 5 0.5</size></box></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="obstacle">
+      <static>true</static>
+      <pose>0.7 -1.3 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.3 0.3 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.3 0.3 0.5</size></box></geometry><material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

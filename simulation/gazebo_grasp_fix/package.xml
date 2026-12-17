@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>gazebo_grasp_fix</name>
+  <version>1.0.0</version>
+  <description>Gazebo Classic plugin that lets a gripper hold a small object without it slipping out.</description>
+  <maintainer email="kaarima@users.noreply.github.com">Karima Boussetta</maintainer>
+  <license>TODO: License declaration</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gazebo_dev</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+    <gazebo_ros plugin_path="${prefix}/../../lib"/>
+  </export>
+</package>

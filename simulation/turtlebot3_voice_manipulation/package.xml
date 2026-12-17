@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>turtlebot3_voice_manipulation</name>
+  <version>1.0.0</version>
+  <description>Voice-commanded pick up with a simulated TurtleBot3 and arm (Whisper, OpenCV, Nav2, MoveIt 2).</description>
+  <maintainer email="kaarima@users.noreply.github.com">Karima Boussetta</maintainer>
+  <license>TODO: License declaration</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_grasp_fix</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>turtlebot3_manipulation_gazebo</exec_depend>
+  <exec_depend>turtlebot3_manipulation_moveit_config</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
